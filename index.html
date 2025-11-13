@@ -1,0 +1,101 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>SMS Spam Detector</title>
+</head>
+<body style="font-family: Arial; text-align:center; margin-top:50px;">
+    <h2>📩 SMS Spam Detection</h2>
+    <form action="/predict" method="post">
+        <input type="text" name="message" placeholder="Enter SMS here" size="50" required>
+        <br><br>
+        <button type="submit">Check</button>
+    </form>
+    <br>
+    {% if prediction_text %}
+        <h3>{{ prediction_text }}</h3>
+    {% endif %}
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Spam Detector</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            margin-top: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.2);
+        }
+        h2 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        input[type="text"] {
+            width: 90%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #ffcc00;
+            color: #333;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #ffaa00;
+        }
+        .result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffeb3b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📩 SMS Spam Detection</h2>
+        <form action="/predict" method="post">
+            <input type="text" name="message" placeholder="Enter SMS here..." required>
+            <br>
+            <button type="submit">Check SMS</button>
+        </form>
+        
+        {% if prediction_text %}
+            <div class="result">{{ prediction_text }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
